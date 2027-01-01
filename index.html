@@ -182,7 +182,7 @@ h1{font-size:clamp(27px,2.7vw,36px);font-weight:850;line-height:1.35;letter-spac
 .result{background:#f8f9fb;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:12px}
 .result h3{font-size:16px;letter-spacing:.03em;font-weight:600}
 .uses{border-block:none}
-.uses th{width:28%;color:var(--muted)}
+.uses th{color:var(--muted)}
 .uses tr:first-child>*{border-top:0}
 .scriptpair{display:inline-grid;vertical-align:middle;grid-template-rows:1fr 1fr;font-size:.64em;line-height:1.03;position:relative;top:-.05em;text-align:left}
 .foot{padding:24px 1%;justify-content:space-between;gap:16px}
@@ -227,6 +227,7 @@ h1{font-size:clamp(27px,2.7vw,36px);font-weight:850;line-height:1.35;letter-spac
   .chart{height:823em}
   .wires{height:739em}
   .comp .key{font-size:.9em;margin-right:.4em}
+  .use-label{width:30%}
   .uses td .m{font-size:17px}
   .core h2,.node h2{font-size:30em}
   .wing h3{font-size:22em}
@@ -311,7 +312,7 @@ h1{font-size:clamp(27px,2.7vw,36px);font-weight:850;line-height:1.35;letter-spac
   .live span{width:30%}
   .live span:first-child{width:40%}
   .live output{font-size:16px}
-  .ticks button{font-size:14px}
+  .ticks button{font-size:14px;width:min(2.35em,12.5%);display:grid;place-content:center}
   .test{font-size:clamp(11.5px,3.2vw,14px)}
   .test thead th:nth-child(1){width:21%}
   .test thead th:nth-child(2){width:37%}
@@ -322,7 +323,7 @@ h1{font-size:clamp(27px,2.7vw,36px);font-weight:850;line-height:1.35;letter-spac
   .result{gap:8px;border-radius:12px}
   .result h3,.result>.m{font-size:16px}
   .uses{font-size:clamp(13.5px,3.7vw,16px)}
-  .uses th{width:24%}
+  .use-label{width:24%}
   .foot{font-size:12px;gap:5px}.dl svg{display:none}.dl:not([hidden]){gap:0}
   .repo{gap:3px}
   .repo svg{width:16px}
@@ -628,6 +629,7 @@ h1{font-size:clamp(27px,2.7vw,36px);font-weight:850;line-height:1.35;letter-spac
         </div>
         <table class="sheet uses">
           <caption class="sr">正交对角化的应用，A 取 A(2)</caption>
+          <colgroup><col class="use-label"><col></colgroup>
           <tbody>
             <tr><th scope="row">坐标换元</th><td><span class="m"><i>x</i> =&nbsp;<i>Qy</i> ⇔ <i>y</i>&nbsp;=&nbsp;<i>Q</i><sup>T</sup><i>x</i> <wbr>⇔ <i>y</i><sup>T</sup> = <i>x</i><sup>T</sup><i>Q</i></span></td></tr>
             <tr><th scope="row">二次型</th><td><span class="m"><i>x</i><sup>T</sup><i>A</i>(2)<i>x</i> = <i>y</i><span class="scriptpair"><span>2</span><span>1</span></span> + 2<i>y</i><span class="scriptpair"><span>2</span><span>2</span></span> + 5<i>y</i><span class="scriptpair"><span>2</span><span>3</span></span></span></td></tr>
@@ -665,6 +667,11 @@ h1{font-size:clamp(27px,2.7vw,36px);font-weight:850;line-height:1.35;letter-spac
   units.forEach(el => el.addEventListener('click', () => {
     setUnit(el.dataset.unit);
     try { localStorage.setItem(storageKey, el.dataset.unit); } catch {}
+    if (location.protocol === 'https:' || location.protocol === 'http:') {
+      const url = new URL(location.href);
+      url.searchParams.set('unit', el.dataset.unit);
+      history.replaceState(history.state, '', url);
+    }
   }));
   byId('print').addEventListener('click', () => window.print());
   if (location.hostname === 'bcosn.github.io' && location.pathname.startsWith('/linear-algebra-mindmaps/')) {
