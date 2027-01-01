@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="矩阵等价、相似、合同与正交相似对角化。镜像导图、公式对照表、参数例题，单位矩阵 E / I 可切换。">
+<title>矩阵的三种关系 · 线性代数图谱 01</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2036%2036'%3E%3Crect%20width%3D'36'%20height%3D'36'%20fill%3D'white'%20rx%3D'6'%2F%3E%3Crect%20x%3D'2'%20y%3D'3'%20width%3D'14'%20height%3D'14'%20rx%3D'5'%20fill%3D'%23ff515f'%2F%3E%3Crect%20x%3D'20'%20y%3D'3'%20width%3D'14'%20height%3D'14'%20rx%3D'5'%20fill%3D'%2319bf7d'%2F%3E%3Crect%20x%3D'2'%20y%3D'21'%20width%3D'14'%20height%3D'12'%20rx%3D'5'%20fill%3D'%234784ff'%2F%3E%3Cpath%20d%3D'M27%2021v12m-6-6h12'%20stroke%3D'%231b1d28'%20stroke-width%3D'4'%20stroke-linecap%3D'round'%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{
+  --paper:#fff;--panel:#fff;--ink:#1b1d28;--muted:#656876;--rule:#e6e8ed;
+  --blue:#4784ff;--red:#ff515f;--green:#19bf7d;--slate:#1b1d28;--soft:#f1f2f5;
+  --sky:#79afff;--melon:#ff8b93;--mint:#64dea7;
+  --pale-blue:#dce9ff;--pale-red:#ffe1e4;--pale-green:#d5f6e8;
+  --text:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --math:"Cambria","Times New Roman","STIX Two Math","Liberation Serif",serif;
+  --mono:"Segoe UI",system-ui,sans-serif;
+  --wide:1180px;
+  color:var(--ink);background:var(--paper);font-family:var(--text);font-synthesis:none;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+body{min-width:300px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{padding:0;border:0;background:none}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #3989d4;outline-offset:4px}
+svg{display:block;overflow:visible}
+sup,sub{font-size:.68em;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.54em}sub{top:.25em}
+i,.id{font-family:var(--math);font-weight:400;font-style:italic}
+.m{font-family:var(--math);font-weight:400;font-variant-numeric:lining-nums;white-space:nowrap}
+.m .zh{font-family:var(--text);font-size:.79em}
+.inv{color:var(--blue)}.tr{color:var(--red)}
+.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:var(--wide);width:90%;margin:auto}
+.print-only{display:none!important}
+
+/* 图谱 01 */
+.bar,.brand,.units,.switch,.actions,.action,.meta,.subhead,.exhead,.foot,.repo{display:flex;align-items:center}
+.mast{padding:clamp(22px,3vh,40px) 0 8px}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;column-gap:16px;row-gap:9px}
+.brand{justify-self:start;gap:9px;font-size:16px;font-weight:700;line-height:1.3;white-space:nowrap}
+.brand svg{width:30px}
+.no,.page{font:700 15px/1.2 var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+h1{font-size:clamp(27px,2.7vw,36px);font-weight:850;line-height:1.35;letter-spacing:.035em}
+.units{justify-self:end;gap:12px;font-size:15px;color:var(--muted);font-weight:550}
+.switch{background:var(--soft);border-radius:100px;gap:2px;padding:4px}
+.switch button{width:46px;height:32px;border-radius:100px;font:italic bold 19px var(--math);color:var(--muted)}
+.switch button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 4px #22263518}
+.switch button:hover{color:var(--ink)}
+.meta{grid-column:1/-1;justify-content:center;gap:21px;color:var(--muted);font-size:15px;font-weight:500;line-height:1.5}
+.meta span{display:inline-flex;align-items:center;gap:.22em}
+.meta i{font-size:1.15em}
+.meta svg{width:1.35em;margin-right:2px}
+.frame{container-type:inline-size}
+.chart{position:relative;width:100%;height:739em;font-size:calc(100cqw / 1320)}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wires path,.wires line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.node,.wing,.tag,.bridge,.core,.comp{position:absolute;text-align:center}
+.node{display:flex;align-items:center;justify-content:space-evenly;flex-direction:column;
+  width:388em;height:176em;border-radius:28em;padding:5em 0 7em}
+.atom{top:15em;left:466em;background:var(--mint)}
+.side{top:236em}
+.side.left{left:26em;background:var(--sky)}
+.side.right{right:26em;background:var(--melon)}
+.node h2,.core h2{font-size:29em;line-height:1.25;font-weight:800;letter-spacing:.045em;text-indent:.045em}
+.node .formula{font-size:36em;line-height:1.19;letter-spacing:.01em}
+.face{width:105em;height:52em}
+.face .eyes{transform-origin:50% 44%;transform-box:view-box}
+.star{position:absolute;right:32em;top:23em;width:41em;color:#fff}
+@media screen and (prefers-reduced-motion:no-preference){
+  @keyframes blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.09)}}
+  .eyes{animation:blink 5.8s ease-in-out infinite}
+  .left .eyes{animation-delay:1.45s}.right .eyes{animation-delay:3.8s}
+  .switch button,.action{transition:background .16s,color .16s,transform .16s}
+  .action:active{transform:scale(.985)}
+}
+.wing{width:306em;top:41em}
+.wing.left{left:67em}.wing.right{right:67em}
+.wing h3{font-size:18em;line-height:1.5;font-weight:650;color:var(--muted)}
+.wing .m{display:block;font-size:28em;line-height:1.35;margin-top:.18em}
+.tag{top:172em;width:200em}
+.tag.left{left:236em}.tag.right{right:236em}
+.tag .m{font-size:22em;line-height:1.35}
+.bridge{top:290em;width:105em}
+.bridge.left{left:424em}.bridge.right{right:424em}
+.bridge .m{font-size:22em}
+.core{left:495em;width:330em;top:249em}
+.core .identity{font-size:56em;line-height:1.2;letter-spacing:.01em;margin:.12em 0 .16em}
+.core .identity sup{font-size:.59em}
+.core .identity .equals{font-size:.85em;margin:0 .24em;position:relative;top:-.035em}
+.core .orth{font-size:24em;line-height:1.24}
+.core h2{font-size:26em;letter-spacing:.035em}
+.comp{top:447em;left:0;width:100%;border-spacing:0;table-layout:fixed}
+.comp th,.comp td{padding:0;position:relative;text-align:center;vertical-align:middle}
+.comp tr+tr td{border-top:1em solid var(--rule)}
+.comp td+td{border-left:1em solid var(--rule)}
+.comp tr{height:58em}
+.comp td>div{font-size:19em;line-height:1.35;font-weight:500}
+.comp .m{font-size:1.22em}
+.comp .small{font-size:.84em;color:var(--muted)}
+.comp .key{display:inline-block;font-size:.85em;font-weight:600;color:var(--muted);margin-right:.95em}
+.comp tr:first-child td{background:var(--pale-green);border:none}
+.comp tr:first-child td:first-child{background:var(--pale-blue);border-radius:16em 0 0 16em}
+.comp tr:first-child td:last-child{background:var(--pale-red);border-radius:0 16em 16em 0}
+.comp tr:first-child td>div{font-weight:700}
+.comp tr:first-child .key{color:inherit;font-weight:500}
+.comp tr:nth-child(2) td{border-top:0}
+.note{font-size:14px;color:var(--muted);text-align:center;margin:12px auto 0}
+.actions{display:grid;grid-template-columns:1fr 1.9fr;gap:18px;margin:22px auto 0;max-width:780px}
+.action{height:57px;justify-content:center;gap:10px;font-weight:700;font-size:17px;border-radius:17px;line-height:1.3}
+.action svg{width:23px;height:23px}
+.secondary{background:var(--soft)}.secondary:hover{background:#e7e9ef}
+.primary{background:var(--ink);color:white}.primary:hover{background:#303342}
+.action[hidden]{display:none}
+.mobile{display:none}
+
+/* 公式对照与参数题 */
+#lookup{background:var(--panel);margin:48px 0 0;padding:30px 0}
+
+.subhead,.exhead{justify-content:space-between;gap:20px}
+.subhead{margin-bottom:18px}
+.subhead h2,.exhead h2{font-size:23px;line-height:1.3;letter-spacing:.07em;white-space:nowrap}
+.subnote,.foot{color:var(--muted);font-size:14px}
+.subnote i,.test th i,.result h3 i{font-size:1.18em}
+.sheet{border-collapse:collapse;table-layout:fixed;width:100%;font-size:16px;line-height:1.45;letter-spacing:.01em;text-align:center;border-block:1px solid var(--rule)}
+.sheet td,.sheet th{text-wrap:balance;border:1px solid var(--rule);padding:11px 6px}
+.sheet td:first-child,.sheet th:first-child{border-left:0}
+.sheet td:last-child,.sheet th:last-child{border-right:0}
+.sheet tr:last-child>*{border-bottom:0}
+.sheet thead th{background:var(--soft);font-weight:600;letter-spacing:.03em;border-top:none}
+.sheet tbody th{font-weight:550}
+.sheet .m,.given,.result>.m{font-size:1.26em;line-height:1.35}
+.contrast thead th:first-child{background:var(--pale-blue)}
+.contrast thead th:last-child{background:var(--pale-red)}
+.exhead{margin-top:42px;padding:0 0 20px}
+.given{display:flex;align-items:center;justify-content:space-evenly;gap:16px;flex:1;flex-wrap:wrap}
+.mx{display:inline-flex;align-items:center;justify-content:center;gap:.33em}
+.matrix{position:relative;display:inline-grid;grid-template-columns:repeat(3,1.54em);line-height:1.18;text-align:center;padding:.08em .34em}
+.matrix:before,.matrix:after{content:"";position:absolute;inset-block:0;width:.25em;border:1.5px solid currentColor}
+.matrix:before{left:0;border-right:none}
+.matrix:after{right:0;border-left:none}
+.explore,.dial,.live{display:flex;align-items:center;gap:3%}
+.explore{background:#f8f9fb;border-block:1px solid var(--rule);justify-content:space-around;padding:15px 2%}
+.dial{width:45%;gap:14px}
+.dial label{font-size:28px;line-height:1;color:#2c68e6;font-weight:700;align-self:start}
+.dial label i{font-weight:700}
+#number{font:700 21px/28px var(--mono);font-variant-numeric:tabular-nums;text-align:right;min-width:2.5em;align-self:start}
+.slider{flex:1;position:relative;min-width:150px}
+.slider{--knob:28px}
+.track,.track:before,.track:after{display:block;position:absolute;border-radius:20px;height:12px}
+.track{top:8px;left:0;right:0;background:var(--pale-blue)}
+
+.track:after{content:"";left:0;width:calc(var(--knob) / 2 + (100% - var(--knob)) * var(--fraction,.75));background:var(--blue)}
+.slider input{display:block;position:relative;appearance:none;-webkit-appearance:none;background:transparent;height:28px;width:100%;margin:0;border-radius:24px}
+.slider input::-webkit-slider-thumb{
+  appearance:none;-webkit-appearance:none;background:white;border:5px solid var(--blue);border-radius:50%;
+  width:var(--knob);height:var(--knob);box-shadow:0 1px 4px #22459026;transition:transform .12s}
+.slider input::-moz-range-thumb{background:white;border:5px solid var(--blue);border-radius:50%;width:18px;height:18px;box-shadow:0 1px 4px #22459026}
+.slider input:active::-webkit-slider-thumb{transform:scale(1.12)}
+.slider input:active::-moz-range-thumb{transform:scale(1.12)}
+.ticks{position:relative;margin-inline:14px;height:24px}
+.ticks button{font:15px/23px var(--mono);position:absolute;left:var(--x);transform:translateX(-50%);color:var(--muted);width:2.35em;border-radius:5px}
+.ticks button[aria-pressed=true]{font-weight:bold;color:#205bcf;background:#dfebfb}
+.ticks button:hover{background:#e0e9ed}
+.live{flex:1;justify-content:space-between;font-size:14px;color:var(--muted)}
+.live output{font-size:20px;color:var(--ink);margin-left:.3em;font-variant-numeric:tabular-nums}
+.test thead th:nth-child(1){width:22%}
+.test thead th:nth-child(2){width:40%}
+.test thead th:nth-child(3){width:22%}
+.criterion{font-size:.9em;font-weight:600;color:var(--muted);margin-right:.9em}
+.test th.inv{color:#235dcd}.test th.tr{color:#bd2e3c}
+.test output{font-weight:550;color:#156651}
+.test output:before{content:"✓";margin-right:.4em;font-family:system-ui}
+.test output.fail{color:#8e4630}
+.test output.fail:before{content:"×"}
+.sol{display:grid;grid-template-columns:1fr 2fr;margin-top:32px;border-block:1px solid var(--rule)}
+.result{background:#f8f9fb;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:12px}
+.result h3{font-size:16px;letter-spacing:.03em;font-weight:600}
+.uses{border-block:none}
+.uses th{width:28%;color:var(--muted)}
+.uses tr:first-child>*{border-top:0}
+.scriptpair{display:inline-grid;vertical-align:middle;grid-template-rows:1fr 1fr;font-size:.64em;line-height:1.03;position:relative;top:-.05em;text-align:left}
+.foot{padding:24px 1%;justify-content:space-between;gap:16px}
+.repo{gap:7px}.repo svg{width:19px;height:19px}.foot a:hover{color:var(--ink)}
+.contrast th:nth-child(2){background:var(--pale-green)}
+#lookup .sheet thead th:first-child{border-radius:13px 0 0 13px}
+#lookup .sheet thead th:last-child{border-radius:0 13px 13px 0}
+.contrast,.test{border-top:none}
+.sheet thead th{border:none}
+.sheet thead+tbody tr:first-child td,.sheet thead+tbody tr:first-child th{border-top:none}
+.dl:not([hidden]){display:flex;align-items:center;gap:4px}
+.dl svg{margin-right:4px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+@media screen and (max-width:1120px){
+  .wrap{width:94%}
+  .comp td>div{font-size:20em}
+  .comp .key{margin-right:.6em}
+  .live span{display:flex;flex-direction:column;align-items:center;gap:1px}
+  .live output{margin-left:0}
+  .sheet{font-size:15px}
+  .given{font-size:18px}
+}
+@media screen and (min-width:1000px) and (max-height:850px){
+  .wrap{max-width:clamp(990px,132vh,1120px)}
+  .mast{padding:16px 0 3px}
+  .bar{row-gap:3px}
+  h1{font-size:30px}
+  .meta{font-size:14px}
+  .note{margin-top:6px;font-size:13px}
+  .actions{margin-top:14px;max-width:680px}
+  .action{height:48px;border-radius:15px;font-size:16px}
+}
+@media screen and (max-width:920px){
+  .bar{column-gap:8px}
+  .brand,.units{font-size:14px}
+  .units{gap:8px}
+  .meta{font-size:14px}
+  .switch button{width:38px}
+  .comp td>div{font-size:clamp(13.5px,1.8cqw,15.5px);text-wrap:balance}
+  .comp tr{height:74em}
+  .chart{height:823em}
+  .wires{height:739em}
+  .comp .key{font-size:.9em;margin-right:.4em}
+  .uses td .m{font-size:17px}
+  .core h2,.node h2{font-size:30em}
+  .wing h3{font-size:22em}
+  .tag .m,.bridge .m{font-size:24em}
+  .result h3{font-size:14px}
+  .result>.m{font-size:17px}
+  .exhead{display:block}
+  .given{margin-top:12px}
+  .actions{max-width:610px}
+  .action{height:51px}
+}
+@media screen and (max-width:760px){
+  .wrap{max-width:535px;width:94%}
+  .mast{padding:13px 0 5px}
+  .brand,.units{font-size:13px;gap:6px}
+  .brand svg{width:23px}
+  .bar{grid-template-columns:1fr auto;gap:6px}
+  .switch{padding:3px}
+  .switch button{width:36px;height:28px;font-size:17px}
+  .no{font-size:13px}
+  h1{grid-area:2/1/3/-1;justify-self:center;font-size:26px}
+  .meta{gap:3.5vw;font-size:clamp(11px,3vw,14px)}
+  .meta span{gap:.05em}
+  .mobile{display:block}
+  .wide{display:none}
+  .chart{font-size:calc(100cqw / 360);height:auto;padding-top:278em}
+  .wires{height:278em}
+  .node{height:106em;width:104em;border-radius:17em;padding:4em 0}
+  .atom{width:124em;left:118em;top:5em}
+  .side{top:150em}
+  .side.left{left:0}.side.right{right:0}
+  .node h2{font-size:17em}
+  .face{width:65em;height:32.5em}
+  .node .formula{font-size:19.5em}
+  .star{width:17em;right:9em;top:34em}
+  .wing{width:115em;top:20em}
+  .wing.left{left:0}.wing.right{right:0}
+  .wing h3{font-size:12.5em}
+  .wing .m{font-size:15.2em}
+  .tag{top:119em;width:122em}
+  .tag.left{left:45em}.tag.right{right:45em}
+  .tag .m{font-size:14em}
+  .core{top:155em;width:142em;left:109em}
+  .core h2{font-size:15.3em;letter-spacing:0}
+  .core .identity{font-size:25em;margin:.56em 0 .25em}
+  .core .identity .equals{margin:0 .13em}
+  .core .orth{font-size:17em}
+  .bridge{display:none}
+  .comp{position:relative;top:0;font-size:clamp(12px,3.55cqw,16px);margin:0}
+  .comp tr{height:auto}
+  .comp tr:first-child td:first-child{border-radius:12px 0 0 12px}
+  .comp tr:first-child td:last-child{border-radius:0 12px 12px 0}
+  .comp td{padding:9px 2px}
+  .comp td+td{border-width:1px}
+  .comp tr+tr td{border-top-width:1px}
+  .comp td>div{font-size:1em;line-height:1.47;text-wrap:balance}
+  .comp .m{font-size:1.21em}
+  .comp .key,.criterion{display:block;font-size:.92em;margin:0 0 3px}
+  .comp tr:first-child .key{display:none}
+  .comp tr:nth-child(4) td:nth-child(2) .m{white-space:normal}
+  span.break{display:block;line-height:0;font-size:0}
+  .note{font-size:clamp(10px,2.9cqw,13px);margin:11px auto 0}
+  .actions{gap:10px;margin-top:17px;grid-template-columns:1fr 1.55fr}
+  .action{font-size:15px;gap:6px;height:48px;border-radius:14px}
+  .action svg{width:19px;height:19px}
+  #lookup{margin-top:24px;padding:20px 0 0}
+  .subhead,.exhead{display:block;text-align:center;margin-bottom:12px}
+  .subhead h2,.exhead h2{font-size:21px}
+  .subnote{font-size:12px;display:block;margin-top:6px}
+  .sheet{font-size:clamp(12px,3.38vw,15px)}
+  .sheet th,.sheet td{padding:10px 2px;text-wrap:balance}
+  .sheet .m{font-size:1.12em;white-space:normal;letter-spacing:0}
+  .contrast .m{font-size:1.05em}
+  .contrast tr:nth-child(2) .m{white-space:normal}
+  .exhead{margin-top:29px;padding:0}
+  .given{font-size:17px;gap:13px 7px;line-height:1.3}
+  .explore{display:block;padding:12px 8px 9px;margin-bottom:12px;border-radius:15px;border:0}
+  .dial{width:100%;gap:11px}
+  .dial label{font-size:24px}
+  #number{font-size:17px}
+  .live{font-size:12px;text-align:center;margin-top:10px;gap:0}
+  .live span{width:30%}
+  .live span:first-child{width:40%}
+  .live output{font-size:16px}
+  .ticks button{font-size:14px}
+  .test{font-size:clamp(11.5px,3.2vw,14px)}
+  .test thead th:nth-child(1){width:21%}
+  .test thead th:nth-child(2){width:37%}
+  .test thead th:nth-child(3){width:24%}
+  .test output:before{display:none}
+  .test .m{font-size:1.17em}
+  .sol{grid-template-columns:1fr;margin-top:24px}
+  .result{gap:8px;border-radius:12px}
+  .result h3,.result>.m{font-size:16px}
+  .uses{font-size:clamp(13.5px,3.7vw,16px)}
+  .uses th{width:24%}
+  .foot{font-size:12px;gap:5px}.dl svg{display:none}.dl:not([hidden]){gap:0}
+  .repo{gap:3px}
+  .repo svg{width:16px}
+}
+@media screen and (max-width:360px){
+  .meta{gap:2vw}
+  .comp{font-size:11.45px}
+  .comp .m{font-size:1.17em}
+  .comp tr:first-child td{padding-inline:0}
+  .given{font-size:15px}
+  .action{font-size:14px;gap:4px}
+  .foot{font-size:11px}.foot a .id{font-size:inherit}
+  .repo svg{width:14px}
+  .subnote{font-size:11px}
+  .sheet .m{font-size:1.05em}
+  .contrast .m{font-size:1em}
+}
+
+@media screen and (max-width:760px){
+  .contrast tr:nth-child(2) td:nth-child(3) .m{display:inline-block;max-width:9em;text-wrap:balance}
+  .uses td .m{white-space:nowrap;font-size:clamp(13.5px,4vw,18px)}
+  .test td:nth-child(2) .m{white-space:normal}
+  .uses th{font-size:.95em}
+}
+
+/* A4 横向，导图和例题各一页 */
+@page{size:A4 landscape;margin:9mm 10mm}
+@media print{
+  :root{--ink:#141824;--muted:#424751;--rule:#c9cdd4;--blue:#2156ac;--red:#ad3448;--green:#29845e;
+    --sky:#e0edff;--melon:#ffe4e7;--mint:#d6f7e9;--pale-blue:#eaf2ff;--pale-red:#fff0f2;--pale-green:#e6f8ef}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}
+  body{background:white}
+  .wrap{width:100%;max-width:none}
+  .print-only{display:block!important}
+  .screen-only,.units,.foot,.star{display:none!important}
+  .mast{padding:0 0 7px}
+  .bar{row-gap:4px}
+  .brand{font-size:14px}
+  .brand svg{width:23px}
+  .meta{font-size:14px}
+  .page{justify-self:end;font-size:13px}
+  h1{font-size:28px}
+  .node{box-shadow:inset 0 0 0 1.6em #a2aeba}
+  .atom{box-shadow:inset 0 0 0 1.7em #70bca1}
+  .side.left{box-shadow:inset 0 0 0 1.7em #8cafe0}
+  .side.right{box-shadow:inset 0 0 0 1.7em #e5a3ae}
+  .face{width:86em;height:43em}
+  .comp tr:first-child td:first-child,.comp tr:first-child td:last-child{border-radius:0}
+  .note{margin:11px 0 0;font-size:13px}
+  #lookup{margin:0;padding:0;break-before:page}
+  .subhead{margin-bottom:10px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px}
+  .subhead h2,.exhead h2{font-size:21px}
+  .subnote{font-size:14px}
+  .exhead{margin:17px 0 13px;padding:0}
+  .given{font-size:19px}
+  .sheet{font-size:15px;line-height:1.35}
+  .sheet td,.sheet th{padding:8px 5px}
+  .sheet .m,.result>.m{font-size:1.27em;line-height:1.22}
+  .sheet.test thead th{width:auto}
+  .test thead th:nth-child(1){width:33.33%}
+  .test thead th:nth-child(2){width:40%}
+  .test thead th:nth-child(3){width:26.67%}
+  .test th.inv{color:var(--blue)}.test th.tr{color:var(--red)}
+  #lookup .sheet thead th:first-child,#lookup .sheet thead th:last-child{border-radius:0}
+  .sol{margin-top:23px}
+  .uses td,.uses th{padding:10px 5px}
+  .result{padding:10px;gap:10px}
+  .test thead th{background:#eef0f4}
+}
+</style>
+</head>
+<body>
+<header class="mast" id="top">
+  <div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="14" height="14" rx="5" fill="#ff515f"/>
+        <rect x="20" y="3" width="14" height="14" rx="5" fill="#19bf7d"/>
+        <rect x="2" y="21" width="14" height="12" rx="5" fill="#4784ff"/>
+        <path d="M27 21v12m-6-6h12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg>线性代数图谱 <span class="no">01</span>
+    </div>
+    <h1>矩阵的三种关系</h1>
+    <div class="units"><span>单位矩阵</span>
+        <div class="switch" role="group" aria-label="单位矩阵记号">
+          <button type="button" aria-pressed="true" data-unit="E">E</button>
+          <button type="button" aria-pressed="false" data-unit="I">I</button>
+        </div>
+      </div>
+    <span class="print-only page">01 / 02</span>
+    <div class="meta">
+      <span>实 <i>n</i> 阶方阵</span><span><i>R</i>、<i>S</i>、<i>P</i> 可逆</span><span><i>Q</i> 正交</span>
+      <span><svg viewBox="0 0 22 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-label="箭头"><path d="M2 8h18m-6-6 6 6-6 6"/></svg>蕴含</span>
+    </div>
+  </div>
+</header>
+<main>
+  <section aria-label="矩阵关系导图" class="canvas">
+    <div class="wrap frame">
+      <div class="chart">
+        <svg class="wires wide" viewBox="0 0 1320 739" aria-hidden="true" fill="none">
+          <defs>
+            <g id="arm" stroke="currentColor" stroke-width="3.6">
+              <path d="M220 236V196Q220 150 266 150H455M443 141l13 9-13 9"/>
+              <path d="M530 327H424M436 318l-13 9 13 9"/>
+              <path d="M220 412v35" stroke-width="3"/>
+              <path d="M466 80H364" stroke-width="3" stroke="#cdd1db" stroke-dasharray="2 8"/>
+              <circle cx="360" cy="80" r="5" stroke="none" fill="#cdd1db"/>
+            </g>
+          </defs>
+          <use href="#arm" class="inv"/>
+          <use href="#arm" transform="translate(1320 0) scale(-1 1)" class="tr"/>
+          <path stroke="var(--green)" stroke-width="3" d="M660 413v34"/>
+        </svg>
+        <svg class="wires mobile" viewBox="0 0 360 278" fill="none" aria-hidden="true">
+          <defs>
+            <g id="mobile-arm" stroke="currentColor" stroke-width="2.15">
+              <path d="M43 150V99Q43 82 60 82H112M106 77l6 5-6 5"/>
+              <path d="M134 202h-24m6-5-6 5 6 5"/>
+              <path d="M60 256v22" stroke-width="2"/>
+            </g>
+          </defs>
+          <use href="#mobile-arm" class="inv"/>
+          <use href="#mobile-arm" transform="translate(360 0) scale(-1 1)" class="tr"/>
+          <path stroke="var(--green)" stroke-width="2" d="M180 256v22"/>
+        </svg>
+        <div class="node atom">
+          <h2>矩阵等价</h2>
+          <svg class="face" viewBox="0 0 120 60" aria-hidden="true">
+            <g fill="currentColor" class="eyes"><rect x="32" y="12" width="11" height="21" rx="5.5"/><rect x="77" y="12" width="11" height="21" rx="5.5"/></g>
+            <g fill="#fff" opacity=".48"><ellipse cx="25" cy="39" rx="10" ry="5.6"/><ellipse cx="95" cy="39" rx="10" ry="5.6"/></g>
+            <path d="M49 32Q60 46 71 32" stroke="currentColor" fill="none" stroke-width="4.4" stroke-linecap="round"/>
+          </svg>
+          <div class="m formula"><i>B</i> = <i>RAS</i></div>
+          <svg aria-hidden="true" class="star" viewBox="0 0 48 48" fill="currentColor">
+            <path d="M31 0Q33 15 47 17Q33 19 31 34Q29 19 15 17Q29 15 31 0M10 26Q11 35 20 36Q11 37 10 46Q9 37 0 36Q9 35 10 26"/>
+          </svg>
+        </div>
+        <div class="wing left"><h3>等价判据</h3><span class="m"><i>r</i>(<i>A</i>) = <i>r</i>(<i>B</i>) = <i>r</i></span></div>
+        <div class="wing right"><h3>等价标准形</h3><span class="m">diag(<span class="id">E</span><sub><i>r</i></sub>, 0)</span></div>
+        <div class="tag left"><span class="m"><i>R</i> = <i>P</i><sup>−1</sup>，<i>S</i> = <i>P</i></span></div>
+        <div class="tag right"><span class="m"><i>R</i> = <i>P</i><sup>T</sup>，<i>S</i> = <i>P</i></span></div>
+
+        <div class="node side left">
+          <h2>相似</h2>
+          <svg class="face" viewBox="0 0 120 60" aria-hidden="true">
+            <g fill="currentColor" class="eyes"><rect x="32" y="12" width="11" height="21" rx="5.5"/><rect x="77" y="12" width="11" height="21" rx="5.5"/></g>
+            <g fill="#fff" opacity=".48"><ellipse cx="25" cy="39" rx="10" ry="5.6"/><ellipse cx="95" cy="39" rx="10" ry="5.6"/></g>
+            <path d="M50 33Q60 44 70 33" stroke="currentColor" fill="none" stroke-width="4.4" stroke-linecap="round"/>
+          </svg>
+          <div class="m formula"><i>B</i> = <i>P</i><sup>−1</sup><i>AP</i></div>
+        </div>
+        <div class="node side right">
+          <h2>合同</h2>
+          <svg class="face" viewBox="0 0 120 60" aria-hidden="true">
+            <g fill="currentColor" class="eyes"><rect x="32" y="12" width="11" height="21" rx="5.5"/><rect x="77" y="12" width="11" height="21" rx="5.5"/></g>
+            <g fill="#fff" opacity=".48"><ellipse cx="25" cy="39" rx="10" ry="5.6"/><ellipse cx="95" cy="39" rx="10" ry="5.6"/></g>
+            <path d="M50 31H70Q69 45 60 45Q51 45 50 31" stroke="currentColor" fill="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+          <div class="m formula"><i>B</i> = <i>P</i><sup>T</sup><i>AP</i></div>
+        </div>
+        <div class="bridge left"><span class="m"><i>P</i> = <i>Q</i></span></div>
+        <div class="bridge right"><span class="m"><i>P</i> = <i>Q</i></span></div>
+        <div class="core">
+          <h2>正交相似对角化</h2>
+          <div class="identity m"><span class="inv"><i>Q</i><sup>−1</sup></span><span class="equals">=</span><span class="tr"><i>Q</i><sup>T</sup></span></div>
+          <div class="orth m"><i>Q</i><sup>T</sup><i>Q</i> = <span class="id">E</span></div>
+        </div>
+        <table class="comp" aria-label="相似、正交相似对角化、合同对照表">
+          <thead class="sr"><tr><th scope="col">相似</th><th scope="col">正交相似对角化</th><th scope="col">合同</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div><span class="key">对象</span>线性变换换基</div></td>
+              <td><div><span class="key">对象</span>实对称矩阵</div></td>
+              <td><div><span class="key">对象</span>二次型换元</div></td>
+            </tr>
+            <tr>
+              <td><div><span class="m"><i>AP</i> = <i>PB</i></span></div></td>
+              <td><div><span class="m"><i>Q</i> = (<i>q</i><sub>1</sub>, …, <i>q</i><sub><i>n</i></sub>)<span class="break">，</span>det <i>Q</i> = ±1</span></div></td>
+              <td><div><span class="m"><i>x</i> = <i>Py</i><span class="break">，</span><i>x</i><sup>T</sup><i>Ax</i> = <i>y</i><sup>T</sup><i>By</i></span></div></td>
+            </tr>
+            <tr>
+              <td><div><span class="key">不变量</span>特征多项式<span class="break">、</span>迹、行列式</div></td>
+              <td><div><span class="key">不变量</span>特征值<span class="break">、</span>正负惯性指数</div></td>
+              <td><div><span class="key">不变量</span>秩<span class="break">、</span>正负惯性指数<span class="small"> *</span></div></td>
+            </tr>
+            <tr>
+              <td><div><span class="key">对角化</span><span class="m"><i>P</i><sup>−1</sup><i>AP</i> = <i>Λ</i></span></div></td>
+              <td><div><span class="key">对角化</span><span class="m"><i>Q</i><sup>−1</sup><i>AQ</i> <wbr>= <i>Q</i><sup>T</sup><i>AQ</i> = <i>Λ</i></span></div></td>
+              <td><div><span class="key">对角化</span><span class="m"><i>P</i><sup>T</sup><i>AP</i> = <i>D</i></span></div></td>
+            </tr>
+            <tr>
+              <td><div><span class="key">可对角化 ⇔</span><span class="m"><i>n</i></span> 个线性无关的实特征向量</div></td>
+              <td><div><span class="key">可对角化 ⇔</span><span class="m"><i>A</i><sup>T</sup> = <i>A</i></span></div></td>
+              <td><div><span class="key">可对角化 ⇔</span><span class="m"><i>A</i><sup>T</sup> = <i>A</i></span></div></td>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">* 实对称矩阵　·　<i>Λ</i> 为特征值对角阵　·　<i>D</i> 为实对角阵</div>
+      <div class="actions screen-only">
+        <a href="#lookup" class="action secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg>公式与例题</a>
+        <button class="action primary" id="print" type="button" aria-label="打印或另存为 PDF">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1.5"/></svg>
+          打印 / PDF
+        </button>
+      </div>
+    </div>
+  </section>
+  <section id="lookup" aria-label="公式与例题">
+    <div class="wrap">
+      <div class="subhead">
+        <h2>公式对照</h2>
+        <span class="subnote"><i>U</i>、<i>V</i> 可逆　·　<i>Q</i><sub>1</sub>、<i>Q</i><sub>2</sub> 正交　·　* 实对称矩阵</span>
+        <span class="print-only page">02 / 02</span>
+      </div>
+      <table class="sheet contrast">
+        <caption class="sr">三种变换的运算、行列式、判据和方法</caption>
+        <thead>
+          <tr><th scope="col">相似</th><th scope="col">正交相似</th><th scope="col">合同</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="m">(<i>UV</i>)<sup>−1</sup> = <i>V</i><sup>−1</sup><i>U</i><sup>−1</sup></span></td>
+            <td><span class="m">(<i>Q</i><sub>1</sub><i>Q</i><sub>2</sub>)<sup>−1</sup> = <i>Q</i><span class="scriptpair"><span>T</span><span>2</span></span><i>Q</i><span class="scriptpair"><span>T</span><span>1</span></span></span></td>
+            <td><span class="m">(<i>UV</i>)<sup>T</sup> = <i>V</i><sup>T</sup><i>U</i><sup>T</sup></span></td>
+          </tr>
+          <tr>
+            <td><span class="m">det <i>B</i> = det&nbsp;<i>A</i></span></td>
+            <td><span class="m">det <i>B</i> = det&nbsp;<i>A</i></span></td>
+            <td><span class="m">det <i>B</i> =<wbr> (det&nbsp;<i>P</i>)<sup>2</sup> det&nbsp;<i>A</i></span></td>
+          </tr>
+          <tr>
+            <td><span class="criterion">判据</span>不变因子组相同</td>
+            <td><span class="criterion">判据 *</span>特征值相同<wbr>（计重数）</td>
+            <td><span class="criterion">判据 *</span>正、负惯性指数分别相同</td>
+          </tr>
+          <tr>
+            <td><i>n</i> 个线性无关的特征向量按列排列</td>
+            <td>特征子空间内施密特正交化、单位化</td>
+            <td>配方法<span class="break">、</span>成对初等行列变换</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="exhead">
+        <h2>参数例题</h2>
+        <div class="given m">
+          <span class="mx"><span><i>A</i>(<i>a</i>) =</span><span class="matrix" aria-label="矩阵，第一行 2、0、0，第二行 0、3、a，第三行 0、a、3">
+            <span>2</span><span>0</span><span>0</span>
+            <span>0</span><span>3</span><i>a</i>
+            <span>0</span><i>a</i><span>3</span>
+          </span></span>
+          <span><i>Λ</i> = diag(1, 2, 5)</span>
+          <span>det(<i>λ</i><span class="id">E</span> − <i>A</i>) = (<i>λ</i> − 2)[(<i>λ</i> − 3)<sup>2</sup> − <i>a</i><sup>2</sup>]</span>
+        </div>
+      </div>
+      <div class="explore screen-only">
+        <div class="dial">
+          <label for="parameter" class="m"><i>a</i></label>
+          <div class="slider">
+            <div class="track" aria-hidden="true"></div>
+            <input type="range" min="-4" max="4" step="0.1" value="2" id="parameter" aria-label="参数 a">
+            <div class="ticks" role="group" aria-label="参数快捷值">
+              <button data-a="-3">−3</button><button data-a="-2">−2</button><button data-a="0">0</button><button data-a="2">2</button><button data-a="3">3</button>
+            </div>
+          </div>
+          <output id="number" for="parameter">2</output>
+        </div>
+        <div class="live">
+          <span>特征值 <output class="m" id="eigen" for="parameter">2，1，5</output></span>
+          <span>秩 <output class="m" id="rank" for="parameter">3</output></span>
+          <span>正 / 负 / 零 <output class="m" id="inertia" for="parameter">3 / 0 / 0</output></span>
+        </div>
+      </div>
+      <table class="sheet test">
+        <caption class="sr">矩阵 A(a) 与 Λ 的关系及参数取值</caption>
+        <thead>
+          <tr><th scope="col"><i>A</i>(<i>a</i>) 与 <i>Λ</i></th><th scope="col">判据</th><th scope="col"><i>a</i> 的取值</th><th scope="col" class="screen-only" id="current">a = 2</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">等价</th><td><span class="m"><i>r</i>(<i>A</i>) = 3</span></td>
+            <td><span class="m"><i>a</i> ≠ ±3</span></td><td class="screen-only"><output id="ok-rank" for="parameter">成立</output></td>
+          </tr>
+          <tr>
+            <th scope="row" class="inv">相似<span class="break"> / </span>正交相似</th><td><span class="m">{3 − <i>a</i>,<wbr> 3 + <i>a</i>}<wbr> = {1, 5}</span></td>
+            <td><span class="m"><i>a</i> = ±2</span></td><td class="screen-only"><output id="ok-spec" for="parameter">成立</output></td>
+          </tr>
+          <tr>
+            <th scope="row" class="tr">合同</th><td><span class="m">3 − <i>a</i> &gt; 0</span><span class="break">，</span><span class="m">3 + <i>a</i> &gt; 0</span></td>
+            <td><span class="m">−3 &lt; <i>a</i> &lt; 3</span></td><td class="screen-only"><output id="ok-sign" for="parameter">成立</output></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="sol">
+        <div class="result">
+          <h3><i>a</i> = 2　正交相似对角化</h3>
+          <div class="mx m"><span><i>Q</i> =</span><span class="matrix" aria-label="矩阵，第一行 0、1、0，第二行 t、0、t，第三行 负 t、0、t">
+            <span>0</span><span>1</span><span>0</span>
+            <i>t</i><span>0</span><i>t</i>
+            <span>−<i>t</i></span><span>0</span><i>t</i>
+          </span><span>，<i>t</i> = √2 / 2</span></div>
+          <div class="m"><i>Q</i><sup>T</sup><i>A</i>(2)<i>Q</i> = <i>Λ</i></div>
+        </div>
+        <table class="sheet uses">
+          <caption class="sr">正交对角化的应用，A 取 A(2)</caption>
+          <tbody>
+            <tr><th scope="row">坐标换元</th><td><span class="m"><i>x</i> =&nbsp;<i>Qy</i> ⇔ <i>y</i>&nbsp;=&nbsp;<i>Q</i><sup>T</sup><i>x</i> <wbr>⇔ <i>y</i><sup>T</sup> = <i>x</i><sup>T</sup><i>Q</i></span></td></tr>
+            <tr><th scope="row">二次型</th><td><span class="m"><i>x</i><sup>T</sup><i>A</i>(2)<i>x</i> = <i>y</i><span class="scriptpair"><span>2</span><span>1</span></span> + 2<i>y</i><span class="scriptpair"><span>2</span><span>2</span></span> + 5<i>y</i><span class="scriptpair"><span>2</span><span>3</span></span></span></td></tr>
+            <tr><th scope="row">矩阵幂</th><td><span class="m"><i>A</i>(2)<sup><i>k</i></sup> = <wbr><i>Q</i>&thinsp;diag(1, 2<sup><i>k</i></sup>, 5<sup><i>k</i></sup>) <i>Q</i><sup>T</sup></span></td></tr>
+            <tr><th scope="row">正定平方根</th><td><span class="m"><i>A</i>(2)<sup>1/2</sup> = <wbr><i>Q</i>&thinsp;diag(1, √2, √5) <i>Q</i><sup>T</sup></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <footer class="wrap foot">
+    <a class="repo" href="https://github.com/bcosn/linear-algebra-mindmaps" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.4 11.4 0 0 0-3.61 22.22c.57.11.78-.24.78-.55v-2.15c-3.17.69-3.84-1.35-3.84-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.03-.71.08-.69.08-.69 1.14.08 1.74 1.18 1.74 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.7 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.57.23 2.73.11 3.02a4.4 4.4 0 0 1 1.18 3.07c0 4.38-2.67 5.34-5.21 5.63.41.35.77 1.05.77 2.12v3.15c0 .31.21.67.79.55A11.4 11.4 0 0 0 12 .9Z"/></svg>
+      GitHub</a>
+    <a class="dl" id="offline" href="index.html" download="01-matrix-relations.html" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16v5h16v-5M12 3v13m-5-5 5 5 5-5"/></svg>离线 HTML</a>
+    <a href="output/pdf/matrix-relations-E.pdf" id="download" class="dl" download hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16v5h16v-5M12 3v13m-5-5 5 5 5-5"/></svg>下载 PDF（<span class="id">E</span> 版）</a>
+    <a href="#top">返回顶部 ↑</a>
+  </footer>
+<script>
+(() => {
+  'use strict';
+  const byId = key => document.getElementById(key);
+  const units = document.querySelectorAll('[data-unit]');
+  const storageKey = 'linear-algebra-atlas.unit';
+  function setUnit(unit) {
+    const symbol = unit === 'I' ? 'I' : 'E';
+    document.querySelectorAll('.id').forEach(el => { el.textContent = symbol; });
+    units.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.unit === symbol)));
+    byId('download').href = 'output/pdf/matrix-relations-' + symbol + '.pdf';
+  }
+  let saved;
+  try { saved = localStorage.getItem(storageKey); } catch {}
+  const query = new URLSearchParams(location.search).get('unit');
+  setUnit(query === 'I' || query === 'E' ? query : saved);
+  units.forEach(el => el.addEventListener('click', () => {
+    setUnit(el.dataset.unit);
+    try { localStorage.setItem(storageKey, el.dataset.unit); } catch {}
+  }));
+  byId('print').addEventListener('click', () => window.print());
+  if (location.hostname === 'bcosn.github.io' && location.pathname.startsWith('/linear-algebra-mindmaps/')) {
+    byId('download').hidden = false;
+    byId('offline').hidden = false;
+  }
+  const slider = byId('parameter');
+  const choices = document.querySelectorAll('[data-a]');
+  const fmt = n => String(n / 10).replace('-', '−');
+  function calculate() {
+    // 在整数十分位上判断边界，避免 a = ±3 时的舍入误差。
+    const a = Math.round(slider.valueAsNumber * 10);
+    const values = [20, 30 - a, 30 + a];
+    const pos = values.filter(x => x > 0).length;
+    const neg = values.filter(x => x < 0).length;
+    const rank = pos + neg;
+    byId('number').textContent = fmt(a);
+    slider.parentElement.style.setProperty('--fraction', String((a + 40) / 80));
+    byId('current').textContent = 'a = ' + fmt(a);
+    byId('eigen').textContent = values.map(fmt).join('，');
+    byId('rank').textContent = rank;
+    byId('inertia').textContent = [pos, neg, 3 - rank].join(' / ');
+    for (const [id, valid] of [['ok-rank',rank === 3], ['ok-spec',Math.abs(a) === 20], ['ok-sign',pos === 3]]) {
+      const output = byId(id);
+      output.textContent = valid ? '成立' : '不成立';
+      output.classList.toggle('fail', !valid);
+    }
+    choices.forEach(el => el.setAttribute('aria-pressed', String(Number(el.dataset.a) * 10 === a)));
+  }
+  choices.forEach(el => {
+    el.style.setProperty('--x', (Number(el.dataset.a) + 4) * 12.5 + '%');
+    el.addEventListener('click', () => { slider.value = el.dataset.a; calculate(); });
+  });
+  slider.addEventListener('input', calculate);
+  calculate();
+})();
+</script>
+</main>
+</body>
+</html>
